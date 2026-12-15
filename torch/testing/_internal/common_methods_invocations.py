@@ -18179,10 +18179,9 @@ op_db: list[OpInfo] = [
         "_to_dtype_rounded",
         op=torch._to_dtype_rounded,
         dtypes=floating_types_and(torch.float16, torch.bfloat16),
-        # Only CPU and CUDA have kernels.
         dtypesIfMPS=empty_types(),
-        dtypesIfXPU=empty_types(),
-        backward_dtypesIfXPU=empty_types(),
+        dtypesIfXPU=floating_types_and(torch.float16, torch.bfloat16),
+        backward_dtypesIfXPU=floating_types_and(torch.float16, torch.bfloat16),
         supports_out=True,
         supports_forward_ad=True,
         supports_fwgrad_bwgrad=True,

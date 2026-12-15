@@ -7929,6 +7929,7 @@
 - func: _to_dtype_rounded.out(Tensor self, ScalarType dtype, str round, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
   dispatch:
     CPU, CUDA, Meta: _to_dtype_rounded_out
+    XPU: _to_dtype_rounded_out
 
 - func: meshgrid(Tensor[] tensors) -> Tensor[]
 
