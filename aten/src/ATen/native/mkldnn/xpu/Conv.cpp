@@ -348,6 +348,15 @@ Tensor _convolution_out(
       output = at::empty(dst_tz, input.options(), mfmt);
     }
 
+    // CUDA short-circuits zero-sized outputs before the backend library sees
+    // empty descriptors (cudnn_convolution_transpose in ConvShared.cpp); do
+    // the same so oneDNN is never invoked with them.
+    if (output.numel() == 0) {
+      if (!output_r.defined()) {
+        output_r = ndim == 3 ? view3d(output) : output;
+      }
+      return output_r;
+    }
     onednn::deconvolution(
         output,
         input,
@@ -388,6 +397,15 @@ Tensor _convolution_out(
           params.stride,
           params.dilation);
       output = at::empty(dst_tz, input.options(), mfmt);
+    }
+    // CUDA short-circuits zero-sized outputs before the backend library sees
+    // empty descriptors (cudnn_convolution_transpose in ConvShared.cpp); do
+    // the same so oneDNN is never invoked with them.
+    if (output.numel() == 0) {
+      if (!output_r.defined()) {
+        output_r = ndim == 3 ? view3d(output) : output;
+      }
+      return output_r;
     }
     onednn::convolution(
         output,
